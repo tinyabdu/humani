@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Humani</title>
+    <style>
+        .headertext {
+            justify-content: center;
+            padding: 10px 10px 10px 10px;
+            background-color: #06261a;
+            width: 150px;
+            margin: auto;
+            margin-bottom: 10px;
+            justify-content: center;
+            color: #f1f1f1;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+
+
+        /* Bordered form */
+        form {
+            border: 3px solid #f1f1f1;
+            padding: 16px;
+            border-radius: 12px;
+            max-width: 400px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(red, green, blue, alpha);
+            animation: fadeIn 1s ease forwards;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10%;
+
+        }
+
+
+
+
+        /* Full-width inputs */
+        input[type=text],
+        input[type=password] {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            display: inline-block;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            border-radius: 8px;
+        }
+
+        /* Set a style for all buttons */
+        button {
+            background-color: #06261a;
+            color: white;
+            width: 80%;
+            padding: 14px 20px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 20px;
+        }
+
+        /* Add a hover effect for buttons */
+        button:hover {
+            opacity: 0.8;
+            color: #ffffff;
+            background-color: #06261a;
+            cursor: pointer;
+            font-family: sans-serif;
+            animation: fadeIn 1s ease forwards;
+        }
+
+
+
+
+        /* Add padding to containers */
+        .container {
+            padding: 16px;
+            align-items: center;
+
+        }
+
+        .container2 {
+            padding: 10px 10px 10px 1opx;
+            margin: auto;
+
+        }
+
+        /* The "Forgot password" text */
+        span.psw {
+            float: right;
+            padding-top: 16px;
+            font-style: normal;
+            padding: 10px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="forget-password" method="post">
+        <div class="container">
+            <div class="headertext">
+                <p>Forget password</p>
+            </div>
+            <label for="uname"><b>Email</b></label>
+            <input type="text" placeholder="example@gmail.com" name="uname" required>
+
+            <button type="submit">Get Link</button>
+
+        </div>
+
+    </form>
+</body>
+
+</html>

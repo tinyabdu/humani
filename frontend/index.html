@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <title>Humani</title>
+
+</head>
+
+
+<body>
+    <script>
+
+
+        function toggleMenu() {
+            const menu = document.getElementById("mobileMenu");
+            const hamburger = document.querySelector(".hamburger");
+
+            // Toggle active class
+            if (menu.classList.contains("active")) {
+                menu.classList.remove("active");
+                menu.style.display = "none";
+            } else {
+                menu.classList.add("active");
+                menu.style.display = "flex";
+            }
+
+            // Animate hamburger icon
+            hamburger.classList.toggle("active");
+        }
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const answer = element.querySelector(".faq-answer");
+            const allAnswers = document.querySelectorAll(".faq-answer");
+
+            // Close all other FAQs
+            allAnswers.forEach(ans => {
+                if (ans !== answer) {
+                    ans.style.display = "none";
+                }
+            });
+
+            // Toggle current FAQ
+            answer.style.display = answer.style.display === "block" ? "none" : "block";
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener("click", function (event) {
+            const menu = document.getElementById("mobileMenu");
+            const hamburger = document.querySelector(".hamburger");
+
+            if (menu && hamburger) {
+                if (!menu.contains(event.target) && !hamburger.contains(event.target)) {
+                    menu.classList.remove("active");
+                    menu.style.display = "none";
+                    hamburger.classList.remove("active");
+                }
+            }
+        });
+
+        // Close mobile menu when window is resized to desktop
+        window.addEventListener("resize", function () {
+            const menu = document.getElementById("mobileMenu");
+            const hamburger = document.querySelector(".hamburger");
+
+            if (window.innerWidth > 768) {
+                if (menu) {
+                    menu.classList.remove("active");
+                    menu.style.display = "none";
+                }
+                if (hamburger) {
+                    hamburger.classList.remove("active");
+                }
+            }
+        });
+    </script>
+
+
+    <header>
+        <div class="logo">
+            <img src="humanilogo.png" alt="humani logo">
+            <p>Humani</p>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#">Home</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact Us</a>
+            <a href="books.html">Books</a>
+        </nav>
+
+        <div class="buttons">
+            <a href="register.html"><button class="outline-button">Get Started</button></a>
+            <a href="login.html"><button class="button">Login</button></a>
+        </div>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact Us</a>
+        <a href="books.html">Books</a>
+
+
+        <a href="register.html"><button class="button">Get Started</button></a>
+        <a href="login.html"><button class="button">Login</button></a>
+    </div>
+
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Your Islamic AI Companion</h1>
+            <p>
+                Humani helps you learn Science in Islam, get guidance, understand Science in Hadith,
+                Qur'an, and ask any Islamic question powered by AI — all for free.
+            </p>
+            <div class="hero-btns">
+                <a href="register.html"><button class="hero-btn">Get Started</button></a>
+                <button class="hero-btn" style="background:#094930;">Learn More</button>
+            </div>
+        </div>
+
+        <div class="hero-img">
+            <img src="humanilogo.png" alt="Islamic AI Illustration">
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <h2 class="features-title">Why Choose Humani?</h2>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>AI Science Islamic Answers</h3>
+                <p>Ask anything about Islamic Science and receive accurate, scholarly-guided answers.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Daily Hadith & Quran</h3>
+                <p>Access daily hadith, Quran verses, and reminders about miracle.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>100% Free Forever</h3>
+                <p>No payment, no ads, no limits. Humani is built for the Ummah.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div>
+            <img src="humanilogo.png" alt="About Humani">
+        </div>
+
+        <div class="about-text">
+            <h2>About Humani</h2>
+            <p>
+                Humani is a spiritual AI platform built By Abdullahi Haruna, build for others to understand Islam
+                science better through modern technologies to help Muslims and others learn and grow.
+                Our goal is to provide a platform
+                powered by technology but rooted in Islamic knowledge.
+            </p>
+        </div>
+    </section>
+    <section class="features-section">
+        <div class="features"
+            style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; max-width:1000px; margin:40px auto;">
+            <div class="feature-card"
+                style="background:white; padding:20px; border-radius:16px; box-shadow:0 6px 20px rgba(0,0,0,0.08);">
+                <h3 style="margin-bottom:10px;">Quranic Sciences</h3>
+                <p>Learn tafsir, explanations, and scientific insights from the Quran through AI guidance.</p>
+            </div>
+            <div class="feature-card"
+                style="background:white; padding:20px; border-radius:16px; box-shadow:0 6px 20px rgba(0,0,0,0.08);">
+                <h3 style="margin-bottom:10px;">Hadith & Fiqh</h3>
+                <p>Get authentic Hadith explanations, daily Duas, and Fiqh insights for practical guidance.</p>
+            </div>
+            <div class="feature-card"
+                style="background:white; padding:20px; border-radius:16px; box-shadow:0 6px 20px rgba(0,0,0,0.08);">
+                <h3 style="margin-bottom:10px;">Islamic Scholars</h3>
+                <p>Understand the thoughts and contributions of great Islamic scholars like Ibn Arabi, Ibn Sina, and
+                    others.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="cta">
+        <h1>Start Your Islamic Journey Today</h1>
+        <p>Join thousands of users learning Islam through AI.</p>
+        <a href="chat.html"><button>Start Free</button></a>
+    </section>
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <h2 class="testimonials-title">What Users Say</h2>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-user">Aisha</p>
+                <p class="testimonial-text">
+                    Humani has helped me learn more about stars and powerfull of god!
+                </p>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-user">josep</p>
+                <p class="testimonial-text">
+                    This AI help me to understand more about reality and enviroment.
+                </p>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-user">Fatima</p>
+                <p class="testimonial-text">
+                    I love the modern interface. Simple to use and very helpful in my Islamic studies.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <p class="faq-question">Is Humani free to use?</p>
+            <p class="faq-answer">Yes, Humani is 100% free for everyone, forever.</p>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <p class="faq-question">Is the AI information reliable?</p>
+            <p class="faq-answer">All responses are supported by Islamic knowledge sources and reviewed guidelines.</p>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <p class="faq-question">Do I need an account to use Humani?</p>
+            <p class="faq-answer">Yes, you create a free account to access all features securely.</p>
+        </div>
+    </section>
+
+
+    <!-- CONTACT -->
+    <section id="contact" style="padding:80px 20px; background:#f7fbf8;">
+        <div style="max-width:1200px; margin:auto; text-align:center;">
+            <h2 style="font-size:36px; margin-bottom:10px; color:#06261a;">Contact Us</h2>
+            <p style="font-size:18px; color:#444; margin-bottom:50px;">
+                Have questions? Reach out to us anytime! We're here to help.
+            </p>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px;">
+                <!-- Email Card -->
+                <div
+                    style="background:white; padding:30px; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.1); transition:0.3s; text-align:center;">
+                    <i class="fas fa-envelope" style="font-size:36px; color:#06261a; margin-bottom:15px;"></i>
+                    <h3 style="margin-bottom:10px; color:#06261a;">Email Us</h3>
+                    <p style="color:#666; margin-bottom:15px;">support@humani.com</p>
+                    <a href="mailto:support@humani.com"
+                        style="text-decoration:none; color:white; background:#06261a; padding:10px 20px; border-radius:12px; display:inline-block;">Send
+                        Email</a>
+                </div>
+
+                <!-- Phone Card -->
+                <div
+                    style="background:white; padding:30px; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.1); transition:0.3s; text-align:center;">
+                    <i class="fas fa-phone-alt" style="font-size:36px; color:#06261a; margin-bottom:15px;"></i>
+                    <h3 style="margin-bottom:10px; color:#06261a;">Call Us</h3>
+                    <p style="color:#666; margin-bottom:15px;">+234 816 657 9829</p>
+                    <a href="tel:+2348166579829"
+                        style="text-decoration:none; color:white; background:#06261a; padding:10px 20px; border-radius:12px; display:inline-block;">Call
+                        Now</a>
+                </div>
+
+                <!-- Social Media Card -->
+                <div
+                    style="background:white; padding:30px; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.1); transition:0.3s; text-align:center;">
+                    <i class="fas fa-share-alt" style="font-size:36px; color:#06261a; margin-bottom:15px;"></i>
+                    <h3 style="margin-bottom:15px; color:#06261a;">Follow Us</h3>
+                    <div style="display:flex; justify-content:center; gap:15px; flex-wrap:wrap;">
+                        <a href="facebook.com" target="_blank" style="color:#06261a; font-size:24px;"><i
+                                class="fab fa-facebook"></i></a>
+                        <a href="x.com" target="_blank" style="color:#06261a; font-size:24px;"><i
+                                class="fab fa-twitter"></i></a>
+                        <a href="instagram.com" target="_blank" style="color:#06261a; font-size:24px;"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="linkedin.com" target="_blank" style="color:#06261a; font-size:24px;"><i
+                                class="fab fa-linkedin"></i></a>
+                        <a href="gmail.com" target="_blank" style="color:#06261a; font-size:24px;"><i
+                                class="fab fa-google"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="contact">
+        <h2>Contact Us</h2>
+        <p>If you have questions or suggestions, message us.</p>
+
+        <div class="contact-box">
+            <input id="username" type="text" placeholder="Your Name">
+            <input id="email" type="email" placeholder="Your Email">
+            <textarea rows="5" placeholder="Your Message"></textarea>
+            <button>Send Message</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+
+            <div class="footer-logo">
+                <p>Humani</p>
+                <p class="footer-text">
+                    Your Islamic AI platform for learning, guidance,
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Company</h3>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <a href="blog.html">Blog</a>
+                <a href="documentation.html">Documentation</a>
+                <a href="#">API</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <a onclick="openModal('terms')">Terms & Condition</a>
+                <a onclick="openModal('privacy')">Privacy Policy</a>
+                <a onclick="openModal('cookies')">Cookies</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2025 Humani — All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Legal Modal -->
+    <div class="modal" id="legalModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:999;">
+        <div class="modal-content"
+            style="background:white; padding:30px; border-radius:16px; max-width:600px; width:90%; position:relative; max-height:90vh; overflow-y:auto;">
+            <span class="close-btn" onclick="closeModal()"
+                style="position:absolute; top:12px; right:16px; font-size:24px; font-weight:bold; color:#06261a; cursor:pointer;">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('legalModal');
+        const modalBody = document.getElementById('modalBody');
+
+        const legalContent = {
+            terms: `
+            <h2>Terms & Conditions</h2>
+            <p>Welcome to Humani. By using this platform, you agree to our terms and conditions...</p>
+            <p>[Add detailed terms here]</p>
+        `,
+            privacy: `
+            <h2>Privacy Policy</h2>
+            <p>Your privacy is important to us. We collect data to provide better services...</p>
+            <p>[Add detailed privacy policy here]</p>
+        `,
+            cookies: `
+            <h2>Cookies Policy</h2>
+            <p>Humani uses cookies to enhance user experience. You can manage your cookies settings...</p>
+            <p>[Add detailed cookies info here]</p>
+        `
+        };
+
+        function openModal(type) {
+            modal.style.display = 'flex';
+            modalBody.innerHTML = legalContent[type] || '';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function (event) {
+            if (event.target === modal) closeModal();
+        };
+    </script>
+
+
+
+
+</body>
+
+</html>

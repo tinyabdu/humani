@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Humani Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f6faf8;
+            color: #06261a;
+        }
+
+        header {
+            background: #06261a;
+            color: white;
+            padding: 16px 24px;
+            font-size: 24px;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            gap: 20px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            flex: 1 1 250px;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+            position: sticky;
+            top: 90px;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 12px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .sidebar a {
+            display: block;
+            margin-bottom: 10px;
+            color: #06261a;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover {
+            color: #094930;
+        }
+
+        /* Main content */
+        .main-content {
+            flex: 3 1 700px;
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .main-content h2 {
+            margin-bottom: 16px;
+            font-size: 28px;
+            color: #06261a;
+        }
+
+        .main-content h3 {
+            margin: 16px 0 8px 0;
+            font-size: 20px;
+            color: #094930;
+        }
+
+        .main-content p {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .main-content code {
+            background: #f3f7f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>📖 Humani Documentation</header>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3>Navigation</h3>
+            <a href="#getting-started">Getting Started</a>
+            <a href="#api-endpoints">API Endpoints</a>
+            <a href="#books-management">Books Management</a>
+            <a href="#chatbot">Chatbot Usage</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <section id="getting-started">
+                <h2>Getting Started</h2>
+                <p>Welcome to Humani, your Islamic AI platform. This documentation will guide you through using Humani,
+                    accessing the API, and integrating the chatbot into your applications.</p>
+            </section>
+
+            <section id="api-endpoints">
+                <h2>API Endpoints</h2>
+                <h3>Login</h3>
+                <p>Endpoint: <code>POST /auth/login</code></p>
+                <p>Request Body:</p>
+                <pre>
+{
+  "email": "user@example.com",
+  "password": "yourpassword"
+}
+      </pre>
+                <p>Response: <code>200 OK</code> with user token.</p>
+
+                <h3>Register</h3>
+                <p>Endpoint: <code>POST /auth/register</code></p>
+                <p>Request Body:</p>
+                <pre>
+{
+  "username": "user123",
+  "email": "user@example.com",
+  "password": "yourpassword"
+}
+      </pre>
+                <p>Response: <code>201 Created</code> with user details.</p>
+            </section>
+
+            <section id="books-management">
+                <h2>Books Management</h2>
+                <p>You can upload books via the API and retrieve them for display in the books library.</p>
+                <p>Example endpoint:</p>
+                <pre>
+POST /books/upload
+{
+  "title": "Tafsir Ibn Kathir",
+  "author": "Ibn Kathir",
+  "category": "Tafsir",
+  "description": "Detailed Quranic commentary.",
+  "file_url": "https://example.com/tafsir.pdf"
+}
+      </pre>
+                <p>Retrieve books:</p>
+                <pre>
+GET /books
+Response: [
+  {
+    "id": 1,
+    "title": "Tafsir Ibn Kathir",
+    "author": "Ibn Kathir",
+    "category": "Tafsir",
+    "description": "Detailed Quranic commentary.",
+    "file_url": "https://example.com/tafsir.pdf"
+  }
+]
+      </pre>
+            </section>
+
+            <section id="chatbot">
+                <h2>Chatbot Usage</h2>
+                <p>The Humani chatbot allows users to ask questions about Quran, Hadith, Islamic science, and scholars.
+                    Use the <code>/chat</code> endpoint with your message to receive AI-powered responses.</p>
+                <pre>
+POST /chat
+{
+  "user_id": 123,
+  "message": "Explain the concept of Tawheed"
+}
+Response:
+{
+  "response": "Tawheed refers to the oneness of Allah..."
+}
+      </pre>
+            </section>
+
+            <section id="faq">
+                <h2>FAQ</h2>
+                <h3>Is Humani free to use?</h3>
+                <p>Yes! Humani is 100% free with no ads or limits.</p>
+                <h3>Can I download books?</h3>
+                <p>Yes, all books in the library are available for download via the download button.</p>
+                <h3>Who are the scholars featured?</h3>
+                <p>Humani features knowledge from scholars like Ibn Sina, Ibnu Arabi, An-Nawawi, and more.</p>
+            </section>
+
+            <section id="contact">
+                <h2>Contact</h2>
+                <p>If you have any questions or need support, please email <strong>support@humani.com</strong> or call
+                    <strong>+234 816 657 9829</strong>.</p>
+            </section>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

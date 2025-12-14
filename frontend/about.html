@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Humani</title>
+<style>
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Body */
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f6faf8;
+    color: #06261a;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #06261a;
+    padding: 15px 30px;
+    color: white;
+}
+.navbar .logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+.navbar nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+.navbar nav a:hover { color: #94d1a2; }
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+}
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+.hero p {
+    font-size: 18px;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+/* Features Section */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 20px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+.feature-card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+}
+.feature-card h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+    color: #06261a;
+}
+.feature-card p {
+    font-size: 15px;
+    color: #444;
+}
+
+/* Footer */
+footer {
+    background: #06261a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .navbar nav a { margin-left: 10px; font-size: 14px; }
+    .hero h1 { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">Humani</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="chat.html">Chat</a>
+        <a href="about.html" style="text-decoration: underline;">About</a>
+    </nav>
+</div>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>About Humani</h1>
+    <p>
+        Humani is an Islamic AI platform designed to help Muslims learn about the Quran, Hadith, and Islamic scholars. 
+        Explore the scientific miracles of the Quran, understand the wisdom of scholars like Ibn Arabi and Ibn Sina, 
+        and gain guidance in every aspect of Islamic knowledge—all powered by AI.
+    </p>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="feature-card">
+        <h3>Quranic Sciences</h3>
+        <p>Learn tafsir, explanations, and scientific insights from the Quran through AI guidance.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Hadith & Fiqh</h3>
+        <p>Get authentic Hadith explanations, daily Duas, and Fiqh insights for practical guidance.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Islamic Scholars</h3>
+        <p>Understand the thoughts and contributions of great Islamic scholars like Ibn Arabi, Ibn Sina, and others.</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    © 2025 Humani — Your Islamic AI Companion. All rights reserved.
+</footer>
+
+</body>
+</html>

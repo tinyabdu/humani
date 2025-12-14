@@ -1,0 +1,656 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamic AI | Grounded Intelligence. Guided by Faith.</title>
+    <!-- Load Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f7fbf8;
+        overflow-x: hidden;
+        /* Prevent horizontal scroll from animations */
+    }
+
+    .header-bg {
+        background-color: #04432E;
+        /* Deep Green */
+    }
+
+    .cta-button {
+        background-color: #D4AF37;
+        /* Gold/Amber tone */
+        transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .cta-button:hover {
+        background-color: #B88A00;
+        transform: translateY(-2px);
+    }
+
+    /* Custom subtle fade-in animation */
+    @keyframes fadeInSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-in {
+        animation: fadeInSlideUp 0.8s ease-out forwards;
+    }
+
+    /* Chat Specific Styles */
+    .chat-container {
+        height: calc(100vh - 8rem);
+        /* Adjust height for header/footer space */
+        min-height: 600px;
+    }
+
+    .user-message {
+        background-color: #D4AF37;
+        color: #04432E;
+        border-bottom-right-radius: 0;
+    }
+
+    .ai-message {
+        background-color: #E6EFE6;
+        color: #04432E;
+        border-bottom-left-radius: 0;
+    }
+
+    .ai-icon {
+        background-color: #04432E;
+        color: #D4AF37;
+    }
+</style>
+</head>
+
+<body class="text-gray-800">
+
+    <!-- 1. The Main Application View (Hidden by default) -->
+    <main id="app-view" class="hidden min-h-screen pt-4 pb-12 bg-gray-50">
+        <div
+            class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 chat-container flex flex-col rounded-xl shadow-2xl bg-white animate-in">
+
+            <!-- Chat Header -->
+            <div class="p-5 border-b sticky top-0 bg-white rounded-t-xl z-10">
+                <h2 class="text-2xl font-bold text-[#04432E] flex items-center">
+                    <span class="ai-icon w-8 h-8 flex items-center justify-center rounded-full mr-3 text-lg">💡</span>
+                    Contextual Islamic Knowledge AI
+                </h2>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="chat-messages" class="flex-grow p-5 space-y-6 overflow-y-auto">
+                <!-- Initial Welcome Message -->
+                <div class="flex justify-start">
+                    <div class="ai-message p-4 max-w-lg rounded-xl shadow">
+                        <p class="font-semibold mb-1">Assalamu Alaykum.</p>
+                        <p>I am your dedicated Islamic AI. I am trained on verified sources, including the Quran and
+                            Hadith, to provide accurate, contextual, and ethical guidance. How may I assist you today?
+                        </p>
+                        <ul class="text-sm mt-3 space-y-1 text-gray-700">
+                            <li>Try asking: "What are the benefits of fasting on Mondays and Thursdays?"</li>
+                            <li>Or: "Find a relevant verse from Surah Al-Baqarah about patience."</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input Form -->
+            <form id="chat-form" class="p-5 border-t sticky bottom-0 bg-white rounded-b-xl">
+                <div class="flex space-x-3">
+                    <input type="text" id="chat-input" placeholder="Ask a question about Fiqh, Hadith, or Quran..."
+                        class="flex-grow p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#04432E] focus:border-[#04432E] transition"
+                        required>
+                    <button type="submit"
+                        class="cta-button px-6 py-3 rounded-lg font-semibold flex items-center justify-center text-[#04432E] hover:shadow-md">
+                        <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7">
+                            </path>
+                        </svg>
+                        Send
+                    </button>
+                </div>
+                <p class="text-xs text-gray-500 mt-2">All answers are traceable to verified sources.</p>
+            </form>
+        </div>
+    </main>
+
+    <!-- 2. The Marketing Homepage View (Visible by default) -->
+    <div id="home-view">
+        <!-- Header & Navigation -->
+        <header class="header-bg shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo -->
+                    <a href="#" onclick="showHomeView()"
+                        class="flex-shrink-0 text-3xl font-extrabold text-white tracking-widest">
+                        Islamic <span class="text-[#D4AF37]">AI</span>
+                    </a>
+
+                    <!-- Desktop Navigation Links -->
+                    <nav class="hidden md:flex space-x-6 items-center">
+                        <a href="#about" class="text-white hover:text-[#D4AF37] transition duration-150 py-2">About</a>
+                        <a href="#features"
+                            class="text-white hover:text-[#D4AF37] transition duration-150 py-2">Features</a>
+                        <button onclick="toggleModal(true, 'login')"
+                            class="text-white hover:text-[#D4AF37] transition duration-150 py-2">Login / Sign
+                            Up</button>
+                        <button onclick="showAppView()"
+                            class="cta-button px-4 py-2 rounded-full font-semibold text-[#04432E] hover:shadow-lg">
+                            Launch AI Chat
+                        </button>
+                    </nav>
+
+                    <!-- Mobile Menu Button -->
+                    <div class="md:hidden flex items-center space-x-3">
+                        <button onclick="showAppView()"
+                            class="cta-button px-3 py-1 rounded-full text-sm font-semibold text-[#04432E]">
+                            Chat
+                        </button>
+                        <button id="mobile-menu-button" class="text-white focus:outline-none">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu (Hidden by default) -->
+            <div id="mobile-menu" class="hidden md:hidden bg-[#043322]">
+                <a href="#about" class="block px-4 py-3 text-white hover:bg-[#03291b]">About</a>
+                <a href="#features" class="block px-4 py-3 text-white hover:bg-[#03291b]">Features</a>
+                <button
+                    onclick="toggleModal(true, 'login'); document.getElementById('mobile-menu').classList.add('hidden')"
+                    class="block w-full text-left px-4 py-3 text-white hover:bg-[#03291b]">Login / Sign Up</button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="home" class="py-20 md:py-32 header-bg bg-opacity-95 shadow-xl relative overflow-hidden animate-in"
+            style="animation-delay: 0.1s;">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-4">
+                    <span class="block">Grounded Intelligence.</span>
+                    <span class="block text-[#D4AF37]">Guided by Faith.</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto mb-10">
+                    The ethical AI platform providing authoritative, contextual, and accessible Islamic knowledge for
+                    the modern world.
+                </p>
+                <button onclick="showAppView()"
+                    class="inline-block px-12 py-4 text-lg font-semibold rounded-full cta-button text-[#04432E] shadow-xl hover:shadow-2xl">
+                    Start Chatting Now
+                </button>
+            </div>
+        </section>
+
+        <!-- About the AI Section -->
+        <section id="about" class="py-20 md:py-24 bg-white animate-in" style="animation-delay: 0.3s;">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-[#04432E] mb-3">What is Islamic AI?</h2>
+                    <p class="text-lg text-gray-500">Harmonizing technology with profound tradition.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6">
+                        <p class="text-xl leading-relaxed">
+                            **Islamic AI** is designed from the ground up to operate within the strict ethical and
+                            intellectual framework of Islamic scholarship. Unlike general models, our AI is
+                            **meticulously trained** on verified, multilingual religious texts, including the Quran,
+                            authentic Hadith collections, and classical scholarly works.
+                        </p>
+                        <p class="text-xl leading-relaxed">
+                            Our commitment is to **authenticity** and **context**. We ensure that every piece of
+                            generated knowledge is transparently sourced, contextually accurate, and spiritually
+                            enriching.
+                        </p>
+                    </div>
+                    <div class="p-8 rounded-xl bg-gray-50 shadow-lg border border-gray-100">
+                        <h3 class="text-2xl font-semibold text-[#04432E] mb-4">Our Core Pillars</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="text-[#D4AF37] font-bold text-lg mr-3">✓</span>
+                                <span class="text-gray-700">**Data Integrity:** Sourced exclusively from authenticated
+                                    religious texts.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-[#D4AF37] font-bold text-lg mr-3">✓</span>
+                                <span class="text-gray-700">**Transparency:** Every answer includes direct source
+                                    citations (Quran, Hadith, or Fiqh).</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-[#D4AF37] font-bold text-lg mr-3">✓</span>
+                                <span class="text-gray-700">**Ethical Filtering:** AI output is consistently moderated
+                                    to uphold Islamic values.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 md:py-24 bg-gray-100 animate-in" style="animation-delay: 0.5s;">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-[#04432E] mb-3">Key Platform Features</h2>
+                    <p class="text-lg text-gray-500">Powerful tools designed for the intellectual and spiritual pursuit
+                        of knowledge.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+                    <!-- Feature 1: Verified Text Search -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                        <div
+                            class="w-12 h-12 flex items-center justify-center rounded-full mb-4 font-bold text-2xl text-[#04432E] bg-gray-200">
+                            <span aria-hidden="true">🔎</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#04432E] mb-3">Verified Text Search</h3>
+                        <p class="text-gray-600">
+                            Instantly search and cross-reference Quranic verses and Sahih Hadith. Receive instant,
+                            traceable source citations.
+                        </p>
+                    </div>
+
+                    <!-- Feature 2: Ethical Guidance Filter -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                        <div
+                            class="w-12 h-12 flex items-center justify-center rounded-full mb-4 font-bold text-2xl text-[#04432E] bg-gray-200">
+                            <span aria-hidden="true">🛡️</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#04432E] mb-3">Ethical Guidance Filter</h3>
+                        <p class="text-gray-600">
+                            An integrated content moderation layer ensures that all generated responses adhere to core
+                            Islamic ethics.
+                        </p>
+                    </div>
+
+                    <!-- Feature 3: Multilingual Support -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                        <div
+                            class="w-12 h-12 flex items-center justify-center rounded-full mb-4 font-bold text-2xl text-[#04432E] bg-gray-200">
+                            <span aria-hidden="true">🌍</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#04432E] mb-3">Global Access</h3>
+                        <p class="text-gray-600">
+                            Native-level support for Arabic, English, Urdu, and other regional languages for true global
+                            outreach.
+                        </p>
+                    </div>
+
+                    <!-- Feature 4: Personalized Learning -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                        <div
+                            class="w-12 h-12 flex items-center justify-center rounded-full mb-4 font-bold text-2xl text-[#04432E] bg-gray-200">
+                            <span aria-hidden="true">🎓</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#04432E] mb-3">Personalized Learning</h3>
+                        <p class="text-gray-600">
+                            Develop customized study plans in Fiqh, Seerah, or Aqidah, tailored to your current level of
+                            understanding.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-16 header-bg text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-4 gap-10 border-b border-gray-700 pb-10 mb-10">
+                    <div>
+                        <h4 class="text-3xl font-extrabold text-white tracking-widest mb-4">
+                            Islamic <span class="text-[#D4AF37]">AI</span>
+                        </h4>
+                        <p class="text-gray-300 text-sm">
+                            Building the most authentic and ethical AI dedicated to preserving and disseminating Islamic
+                            knowledge worldwide.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-semibold text-[#D4AF37] mb-4">Quick Links</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="#about" class="hover:text-white transition duration-150">Our Mission</a></li>
+                            <li><a href="#features" class="hover:text-white transition duration-150">Platform
+                                    Features</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-semibold text-[#D4AF37] mb-4">Support</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="#" class="hover:text-white transition duration-150">Privacy Policy</a></li>
+                            <li><a href="#" class="hover:text-white transition duration-150">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-semibold text-[#D4AF37] mb-4">Get In Touch</h4>
+                        <p class="text-sm text-gray-300 mb-2">Email: info@islamic-ai.tech</p>
+                        <p class="text-sm text-gray-300">Headquarters: Dubai, UAE</p>
+                    </div>
+                </div>
+
+                <div class="text-center pt-8 text-sm text-gray-400">
+                    &copy; 2024 Islamic AI. All rights reserved.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 3. Login/Sign-up Modal (Hidden by default) -->
+    <div id="auth-modal"
+        class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden z-50 transition-opacity flex items-center justify-center">
+        <div class="bg-white w-full max-w-md p-8 rounded-xl shadow-2xl relative transform transition-all scale-95 opacity-0 duration-300"
+            id="auth-content">
+
+            <!-- Close Button -->
+            <button onclick="toggleModal(false)" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+
+            <div id="login-form">
+                <h3 class="text-3xl font-extrabold text-[#04432E] mb-6">Welcome Back</h3>
+                <form onsubmit="event.preventDefault(); showAppView(); toggleModal(false);">
+                    <div class="mb-4">
+                        <label for="login-email" class="block text-sm font-medium text-gray-700 mb-1">Email
+                            Address</label>
+                        <input type="email" id="login-email"
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-[#D4AF37] focus:border-[#D4AF37]"
+                            placeholder="you@example.com" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="login-password"
+                            class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <input type="password" id="login-password"
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-[#D4AF37] focus:border-[#D4AF37]"
+                            placeholder="••••••••" required>
+                    </div>
+                    <button type="submit"
+                        class="cta-button w-full py-3 rounded-lg font-semibold text-[#04432E] shadow-md">
+                        Login to Islamic AI
+                    </button>
+                </form>
+                <p class="mt-4 text-center text-sm text-gray-600">
+                    Don't have an account?
+                    <button onclick="toggleAuthForm('signup')"
+                        class="text-[#04432E] font-semibold hover:text-[#D4AF37] transition">Sign Up</button>
+                </p>
+            </div>
+
+            <div id="signup-form" class="hidden">
+                <h3 class="text-3xl font-extrabold text-[#04432E] mb-6">Create Account</h3>
+                <form onsubmit="event.preventDefault(); showAppView(); toggleModal(false);">
+                    <div class="mb-4">
+                        <label for="signup-email" class="block text-sm font-medium text-gray-700 mb-1">Email
+                            Address</label>
+                        <input type="email" id="signup-email"
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-[#D4AF37] focus:border-[#D4AF37]"
+                            placeholder="you@example.com" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="signup-password" class="block text-sm font-medium text-gray-700 mb-1">Create
+                            Password</label>
+                        <input type="password" id="signup-password"
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-[#D4AF37] focus:border-[#D4AF37]"
+                            placeholder="••••••••" required>
+                    </div>
+                    <button type="submit"
+                        class="cta-button w-full py-3 rounded-lg font-semibold text-[#04432E] shadow-md">
+                        Sign Up Now
+                    </button>
+                </form>
+                <p class="mt-4 text-center text-sm text-gray-600">
+                    Already a member?
+                    <button onclick="toggleAuthForm('login')"
+                        class="text-[#04432E] font-semibold hover:text-[#D4AF37] transition">Log In</button>
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- UI State Management ---
+        const homeView = document.getElementById('home-view');
+        const appView = document.getElementById('app-view');
+        const authModal = document.getElementById('auth-modal');
+        const authContent = document.getElementById('auth-content');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Toggle Mobile Menu
+        document.getElementById('mobile-menu-button').addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Toggle Login/Sign-up Modal
+        function toggleModal(show, formType = 'login') {
+            if (show) {
+                authModal.classList.remove('hidden');
+                // Initiate fade-in/scale-up
+                setTimeout(() => {
+                    authModal.classList.add('opacity-100');
+                    authContent.classList.remove('scale-95', 'opacity-0');
+                    authContent.classList.add('scale-100', 'opacity-100');
+                    toggleAuthForm(formType); // Ensure correct form is visible
+                }, 10);
+            } else {
+                // Initiate fade-out/scale-down
+                authContent.classList.remove('scale-100', 'opacity-100');
+                authContent.classList.add('scale-95', 'opacity-0');
+                authModal.classList.remove('opacity-100');
+                setTimeout(() => {
+                    authModal.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // Switch between Login and Sign-up forms inside the modal
+        function toggleAuthForm(type) {
+            if (type === 'signup') {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+            } else {
+                signupForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+            }
+        }
+
+        // Switch to the main AI Chat Application view
+        function showAppView() {
+            homeView.classList.add('hidden');
+            appView.classList.remove('hidden');
+            window.scrollTo(0, 0); // Scroll to top for a clean app view start
+        }
+
+        // Switch back to the Marketing Homepage view
+        function showHomeView() {
+            appView.classList.add('hidden');
+            homeView.classList.remove('hidden');
+        }
+
+        // --- Chat Simulation Logic ---
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+
+        // Function to create and append a new message bubble
+        function appendMessage(text, isUser) {
+            const messageWrapper = document.createElement('div');
+            messageWrapper.className = isUser ? 'flex justify-end' : 'flex justify-start';
+
+            const messageBubble = document.createElement('div');
+            messageBubble.className = `p-4 max-w-lg rounded-xl shadow transition duration-300 transform scale-95 opacity-0 ${isUser ? 'user-message' : 'ai-message'}`;
+            messageBubble.style.animation = 'fadeInSlideUp 0.4s ease-out forwards';
+            messageBubble.style.animationDelay = isUser ? '0s' : '0.2s'; // Slight delay for AI response
+
+            // Add AI icon for AI messages
+            if (!isUser) {
+                messageBubble.innerHTML = `
+                    <div class="flex items-center mb-2">
+                        <span class="ai-icon w-5 h-5 flex items-center justify-center rounded-full mr-2 text-sm">💡</span>
+                        <span class="font-semibold text-[#04432E]">Islamic AI</span>
+                    </div>
+                    <p>${text}</p>
+                `;
+            } else {
+                messageBubble.textContent = text;
+            }
+
+            messageWrapper.appendChild(messageBubble);
+            chatMessages.appendChild(messageWrapper);
+
+            // Scroll to the bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Simulate AI Response
+        function simulateResponse(userText) {
+            const lowerText = userText.toLowerCase();
+            let responseText;
+
+            if (lowerText.includes('fasting') || lowerText.includes('siyam')) {
+                responseText = "Fasting on Mondays and Thursdays is a Sunnah established by the Prophet Muhammad (peace be upon him). It is often mentioned that the Prophet (PBUH) said: 'Deeds are presented on Monday and Thursday, so I love that my deeds be presented while I am fasting.' (Tirmidhi). This is a source of great reward and spiritual purification.";
+            } else if (lowerText.includes('patience') || lowerText.includes('sabr')) {
+                responseText = "Surah Al-Baqarah contains many verses on patience. One of the most powerful is: **'O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.'** (Quran 2:153). This verse links patience and prayer as essential means of seeking divine help. It is cited as a foundation for perseverance in difficulty.";
+            } else if (lowerText.includes('hadith') || lowerText.includes('prophet')) {
+                responseText = "Could you please specify which topic or collection you are interested in? For example, are you looking for a Hadith from Sahih Bukhari or Sahih Muslim on the topics of prayer, charity, or faith?";
+            } else if (lowerText.includes('thank') || lowerText.includes('shukran')) {
+                responseText = "Wa 'alaykum assalam. You are most welcome! May your quest for knowledge be blessed. Is there anything else I can help you research today?";
+            } else {
+                responseText = "That is a complex query. As an AI trained on authoritative Islamic sources, I am currently processing the depth of this request, cross-referencing it with classical Fiqh and textual evidence. Please wait momentarily or try a more specific question regarding the Quran or authentic Hadith.";
+            }
+
+            setTimeout(() => {
+                appendMessage(responseText, false);
+            }, 1000); // 1 second delay to simulate thinking
+        }
+
+        // Handle Chat Submission
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const userText = chatInput.value.trim();
+            if (userText === '') return;
+
+            appendMessage(userText, true);
+            simulateResponse(userText);
+
+            // Clear input
+            chatInput.value = '';
+        });
+
+    </script>
+</body>
+
+</html> -->
+
+
+
+
+
+.mobile-menu {
+    display: none;
+    flex-direction: column;
+    background: white;
+    padding: 15px;
+}
+
+.mobile-menu.active {
+    display: flex;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 4px;
+    background: black;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .nav-links,
+    .buttons {
+        display: none;
+    }
+
+    .hamburger {
+        display: block;
+    }
+}
+
+.footer-container {
+    background: #111;
+    color: #fff;
+    padding: 40px 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-logo .footer-title {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.footer-column h3 {
+    margin-bottom: 10px;
+}
+
+.footer-column a {
+    display: block;
+    margin-bottom: 8px;
+    color: #ccc;
+    text-decoration: none;
+}
+
+.footer-column a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #444;
+    color: #aaa;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: left;
+    }
+}

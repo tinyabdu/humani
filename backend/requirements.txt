@@ -1,0 +1,16 @@
+fastapi[all] 
+sqlalchemy
+alembic
+uvicorn
+phonenumbers
+python-decouple
+bcrypt==4.0.1
+asyncpg
+python-dotenv
+python-jose[cryptography]
+passlib[bcrypt]
+httpx
+loguru
+google-adk
+redis[asyncio] 
+

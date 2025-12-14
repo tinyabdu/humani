@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Humani Blog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f6faf8;
+            color: #06261a;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background: #06261a;
+            color: white;
+            padding: 20px;
+            font-size: 26px;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 1px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            position: sticky;
+            top: 80px;
+            background: #f6faf8;
+            padding: 15px 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            display: flex;
+            gap: 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            z-index: 90;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid #bbb;
+            font-size: 16px;
+        }
+
+        .search-bar button {
+            background: #06261a;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #094930;
+        }
+
+        /* Main Layout */
+        .blog-container {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* Blog Card */
+        .blog-post {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .blog-post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .post-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .post-content {
+            padding: 20px;
+        }
+
+        .post-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #06261a;
+        }
+
+        .post-desc {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .read-more {
+            text-decoration: none;
+            color: white;
+            background: #06261a;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .read-more:hover {
+            background: #094930;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .sidebar h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #06261a;
+            margin-bottom: 12px;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: #06261a;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: block;
+            transition: color 0.2s;
+        }
+
+        .sidebar a:hover {
+            color: #094930;
+        }
+
+        /* Tags */
+        .tags {
+            margin: 1rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tags button {
+            padding: 6px 12px;
+            background: #e3eee7;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .tags button:hover {
+            background: #06261a;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .blog-container {
+                grid-template-columns: 1fr;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .search-bar button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>Humani AI Blog</header>
+
+    <div class="search-bar">
+        <input type="text" placeholder="Search articles...">
+        <button>Search</button>
+    </div>
+
+    <div class="blog-container">
+        <!-- Blog posts -->
+        <div>
+            <div class="tags">
+                <button>Quran</button>
+                <button>Hadith</button>
+                <button>Science</button>
+                <button>Scholar</button>
+            </div>
+
+            <div class="blog-post">
+                <img src="https://i.ibb.co/qdJx5PK/dua.jpg" alt="Post 1" class="post-img">
+                <div class="post-content">
+                    <div class="post-title">Science in the Quran: Embryology</div>
+                    <div class="post-desc">Explore how the Quran accurately describes human development and the
+                        scientific insights shared centuries ago.</div>
+                    <a href="#" class="read-more">Read More</a>
+                </div>
+            </div>
+
+            <div class="blog-post">
+                <img src="https://i.ibb.co/tpLpQ7H/book2.jpg" alt="Post 2" class="post-img">
+                <div class="post-content">
+                    <div class="post-title">Ibn Sina: Bridging Medicine & Faith</div>
+                    <div class="post-desc">Learn about Ibn Sina’s contributions in medicine, philosophy, and how his
+                        work reflects Islamic science.</div>
+                    <a href="#" class="read-more">Read More</a>
+                </div>
+            </div>
+
+            <div class="blog-post">
+                <img src="https://i.ibb.co/7yK1j1T/book3.jpg" alt="Post 3" class="post-img">
+                <div class="post-content">
+                    <div class="post-title">Hadith on Knowledge and Wisdom</div>
+                    <div class="post-desc">A deep dive into Hadith encouraging learning, seeking knowledge, and
+                        understanding the natural world.</div>
+                    <a href="#" class="read-more">Read More</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h3>Recent Posts</h3>
+            <a href="#">The Story of Ibnu Arabi</a>
+            <a href="#">Fasting Benefits in Islam</a>
+            <a href="#">Fiqh Us Sunnah: Key Lessons</a>
+            <a href="#">AI and Islamic Knowledge</a>
+
+            <h3>Categories</h3>
+            <a href="#">Quran & Tafsir</a>
+            <a href="#">Hadith</a>
+            <a href="#">Science in Islam</a>
+            <a href="#">Islamic Scholars</a>
+        </div>
+    </div>
+
+</body>
+
+</html>
